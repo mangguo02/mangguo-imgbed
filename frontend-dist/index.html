@@ -1,0 +1,21 @@
+<!doctype html><html lang=""><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script data-cfasync="false">(() => {
+      const root = document.documentElement;
+      let cached = {};
+      try { cached = JSON.parse(localStorage.getItem('vuex') || '{}') || {}; } catch {}
+      const hour = new Date().getHours();
+      const dark = cached.cusDarkMode && typeof cached.useDarkMode === 'boolean'
+        ? cached.useDarkMode
+        : matchMedia('(prefers-color-scheme: dark)').matches || hour >= 22 || hour < 6;
+      root.classList.toggle('dark', dark);
+      // 配置请求与应用资源并行，标题不必等主应用启动后才出现。
+      const configReady = fetch('/api/userConfig', { credentials: 'same-origin' })
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null);
+      window.__siteEntryBootstrap = { config: cached.userConfig, configReady };
+      // 应用脚本加载失败时给极简文字提示，不显示启动页。
+      setTimeout(() => {
+        const app = document.getElementById('app');
+        if (app && app.childElementCount === 0) app.textContent = '页面加载失败，请刷新重试。';
+      }, 15000);
+    })();</script><style>html { background: #f5f5f7; }
+    html.dark { background: #0f0f0f; color-scheme: dark; }</style><link rel="icon" href="/static/media/logo.png?v=9"><link rel="shortcut icon" href="/static/media/logo.png?v=9"><link rel="apple-touch-icon" href="/static/media/logo.png?v=9"><link rel="mask-icon" href="/static/media/logo.png?v=9" color="#EC4899"><link rel="preload" href="/fonts/Pacifico-Regular.dc63ac94.woff2" as="font" type="font/woff2" crossorigin><meta name="description" content="芒果图床 - 现代化云图床，基于 Cloudflare 的文件托管平台"><meta name="keywords" content="芒果图床, 云图床, file hosting, image hosting, cloud storage"><meta name="author" content="芒果图床"><title>芒果图床</title><link rel="stylesheet" href="/css/chunk-vendors.c8a4c1c7.css"><link rel="stylesheet" href="/css/app.354d32be.css"><script data-cfasync="false" defer="defer" src="/js/chunk-vendors.bf1893a4.js"></script><script data-cfasync="false" defer="defer" src="/js/app.28c844d9.js"></script></head><body><noscript><strong>We're sorry but imgbed doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div></body></html>
