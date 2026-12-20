@@ -4,7 +4,6 @@
 
 芒果图床是个人图床 / 文件托管，部署在 Cloudflare Pages 上。上传图片后马上生成可直接使用的链接，方便发论坛、写博客、贴到自己的网站。
 
-项目仓库：https://github.com/mangguo02/mangguo-imgbed
 
 ![PixPin_2026-12-19_19-50-03.png](https://tuchuang.151819.xyz/file/1797680970545_PixPin_2026-12-19_19-50-03.png)
 
